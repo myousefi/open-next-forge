@@ -21,12 +21,12 @@ export default {
 
   // Scheduled handler for cron triggers
   async scheduled(
-    event: ScheduledEvent,
+    controller: ScheduledController,
     env: CloudflareEnv,
     ctx: ExecutionContext
   ): Promise<void> {
     console.log(
-      `Cron triggered at ${new Date(event.scheduledTime).toISOString()}`
+      `Cron triggered at ${new Date(controller.scheduledTime).toISOString()}`
     );
 
     // Create a request to the keep-alive endpoint

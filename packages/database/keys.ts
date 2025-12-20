@@ -1,12 +1,14 @@
 import { createEnv } from "@t3-oss/env-nextjs";
-import { z } from "zod";
 
+/**
+ * Database environment keys.
+ *
+ * Note: With Cloudflare D1, the database connection is handled via
+ * bindings (getCloudflareContext().env.DB), not environment variables.
+ * This file is kept for compatibility with the env validation system.
+ */
 export const keys = () =>
   createEnv({
-    server: {
-      DATABASE_URL: z.url(),
-    },
-    runtimeEnv: {
-      DATABASE_URL: process.env.DATABASE_URL,
-    },
+    server: {},
+    runtimeEnv: {},
   });

@@ -4,11 +4,11 @@
 generator client {
   provider = "prisma-client"
   output   = "../generated"
+  runtime  = "cloudflare"
 }
 
 datasource db {
-  provider     = "postgresql"
-  relationMode = "prisma"
+  provider = "sqlite"
 }
 
 // This is a stub model.

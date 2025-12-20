@@ -1,22 +1,37 @@
 import "server-only";
 
-import { neonConfig } from "@neondatabase/serverless";
-import { PrismaNeon } from "@prisma/adapter-neon";
-import ws from "ws";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { PrismaD1 } from "@prisma/adapter-d1";
 import { PrismaClient } from "./generated/client";
-import { keys } from "./keys";
 
-const globalForPrisma = global as unknown as { prisma: PrismaClient };
+// Cache the Prisma client instance
+let prismaClient: PrismaClient | null = null;
 
-neonConfig.webSocketConstructor = ws;
+/**
+ * Get the database client.
+ * Uses Cloudflare D1 via the PrismaD1 adapter.
+ */
+export const getDatabase = () => {
+  if (prismaClient) {
+    return prismaClient;
+  }
 
-const adapter = new PrismaNeon({ connectionString: keys().DATABASE_URL });
+  const { env } = getCloudflareContext();
+  const adapter = new PrismaD1(env.DB);
+  prismaClient = new PrismaClient({ adapter });
 
-export const database = globalForPrisma.prisma || new PrismaClient({ adapter });
+  return prismaClient;
+};
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = database;
-}
+/**
+ * Database client instance.
+ * Uses a Proxy for backward compatibility with existing code that imports `database`.
+ */
+export const database = new Proxy({} as PrismaClient, {
+  get(_, prop) {
+    return getDatabase()[prop as keyof PrismaClient];
+  },
+});
 
 // biome-ignore lint/performance/noBarrelFile: re-exporting
 export * from "./generated/client";

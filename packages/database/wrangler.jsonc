@@ -1,0 +1,19 @@
+/**
+ * Wrangler configuration for the database package.
+ * Used for local D1 development and running migrations.
+ * 
+ * Each app has its own wrangler config that defines the actual D1 binding.
+ * This config is for running migrations and local development in the package.
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "next-forge-database",
+	"compatibility_date": "2025-10-08",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "next-forge-db",
+			"database_id": "local"
+		}
+	]
+}

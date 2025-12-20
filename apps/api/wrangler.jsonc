@@ -8,6 +8,13 @@
   "main": "worker.ts",
   "compatibility_date": "2025-10-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "next-forge-db",
+      "database_id": "__YOUR_D1_DATABASE_ID__"
+    }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"
