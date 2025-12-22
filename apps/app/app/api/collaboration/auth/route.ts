@@ -1,5 +1,6 @@
-import { auth, currentUser } from "@repo/auth/server";
+import { auth } from "@repo/auth/server";
 import { authenticate } from "@repo/collaboration/auth";
+import { headers } from "next/headers";
 
 const COLORS = [
   "var(--color-red-500)",
@@ -22,8 +23,16 @@ const COLORS = [
 ];
 
 export const POST = async () => {
-  const user = await currentUser();
-  const { orgId } = await auth();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  const user = session?.user as {
+    id: string;
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
+  } | null;
+  const orgId = session?.session?.activeOrganizationId;
 
   if (!(user && orgId)) {
     return new Response("Unauthorized", { status: 401 });
@@ -33,9 +42,8 @@ export const POST = async () => {
     userId: user.id,
     orgId,
     userInfo: {
-      name:
-        user.fullName ?? user.emailAddresses.at(0)?.emailAddress ?? undefined,
-      avatar: user.imageUrl ?? undefined,
+      name: user.name ?? user.email ?? undefined,
+      avatar: user.image ?? undefined,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     },
   });

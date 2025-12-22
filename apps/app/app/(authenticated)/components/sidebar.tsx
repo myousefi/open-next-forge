@@ -1,7 +1,12 @@
 "use client";
 
-import { OrganizationSwitcher, UserButton } from "@repo/auth/client";
+import { signOut } from "@repo/auth/client";
 import { ModeToggle } from "@repo/design-system/components/mode-toggle";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@repo/design-system/components/ui/avatar";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Collapsible,
@@ -58,6 +63,12 @@ import { Search } from "./search";
 
 type GlobalSidebarProperties = {
   readonly children: ReactNode;
+  organizationId?: string | null;
+  user?: {
+    email?: string | null;
+    image?: string | null;
+    name?: string | null;
+  } | null;
 };
 
 const data = {
@@ -189,8 +200,21 @@ const data = {
   ],
 };
 
-export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
+export const GlobalSidebar = ({
+  children,
+  organizationId,
+  user,
+}: GlobalSidebarProperties) => {
   const sidebar = useSidebar();
+  const displayName = user?.name ?? user?.email ?? "Account";
+  const initials =
+    displayName
+      .split(" ")
+      .filter(Boolean)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "U";
 
   return (
     <>
@@ -200,14 +224,20 @@ export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
             <SidebarMenuItem>
               <div
                 className={cn(
-                  "h-[36px] overflow-hidden transition-all [&>div]:w-full",
+                  "flex h-[36px] items-center gap-2 rounded-md px-2 text-sm font-medium text-foreground",
                   sidebar.open ? "" : "-mx-1"
                 )}
               >
-                <OrganizationSwitcher
-                  afterSelectOrganizationUrl="/"
-                  hidePersonal
-                />
+                <span className="truncate">
+                  {sidebar.open
+                    ? "Workspace"
+                    : (organizationId ?? "WS").slice(0, 2).toUpperCase()}
+                </span>
+                {sidebar.open && (
+                  <span className="truncate text-xs text-muted-foreground">
+                    {organizationId ? organizationId : "Personal"}
+                  </span>
+                )}
               </div>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -326,16 +356,31 @@ export const GlobalSidebar = ({ children }: GlobalSidebarProperties) => {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-2">
-              <UserButton
-                appearance={{
-                  elements: {
-                    rootBox: "flex overflow-hidden w-full",
-                    userButtonBox: "flex-row-reverse",
-                    userButtonOuterIdentifier: "truncate pl-0",
-                  },
-                }}
-                showName
-              />
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <Avatar className="size-8">
+                  <AvatarImage alt={user?.name ?? "User"} src={user?.image ?? ""} />
+                  <AvatarFallback>{initials}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium">
+                    {user?.name ?? user?.email ?? "Account"}
+                  </div>
+                  {user?.email && (
+                    <div className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <Button
+                className="shrink-0"
+                onClick={async () => signOut()}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                Sign out
+              </Button>
               <div className="flex shrink-0 items-center gap-px">
                 <ModeToggle />
                 <Button

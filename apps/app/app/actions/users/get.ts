@@ -1,22 +1,23 @@
 "use server";
 
-import {
-  auth,
-  clerkClient,
-  type OrganizationMembership,
-} from "@repo/auth/server";
+import { auth } from "@repo/auth/server";
+import { headers } from "next/headers";
 
-const getName = (user: OrganizationMembership): string | undefined => {
-  let name = user.publicUserData?.firstName;
-
-  if (name && user.publicUserData?.lastName) {
-    name = `${name} ${user.publicUserData.lastName}`;
-  } else if (!name) {
-    name = user.publicUserData?.identifier;
-  }
-
-  return name;
+type OrganizationMember = {
+  user: {
+    id: string;
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
+  };
 };
+
+type FullOrganization = {
+  members?: OrganizationMember[];
+};
+
+const getName = (member: OrganizationMember): string | undefined =>
+  member.user.name ?? member.user.email ?? undefined;
 
 const colors = [
   "var(--color-red-500)",
@@ -49,28 +50,29 @@ export const getUsers = async (
     }
 > => {
   try {
-    const { orgId } = await auth();
+    const requestHeaders = await headers();
+    const session = await auth.api.getSession({
+      headers: requestHeaders,
+    });
+    const orgId = session?.session?.activeOrganizationId;
 
     if (!orgId) {
       throw new Error("Not logged in");
     }
 
-    const clerk = await clerkClient();
+    const organization = (await auth.api.getFullOrganization({
+      headers: requestHeaders,
+      query: { organizationId: orgId },
+    })) as FullOrganization | null;
+    const members = organization?.members ?? [];
 
-    const members = await clerk.organizations.getOrganizationMembershipList({
-      organizationId: orgId,
-      limit: 100,
-    });
-
-    const data: Liveblocks["UserMeta"]["info"][] = members.data
+    const data: Liveblocks["UserMeta"]["info"][] = members
       .filter(
-        (user) =>
-          user.publicUserData?.userId &&
-          userIds.includes(user.publicUserData.userId)
+        (member) => member.user?.id && userIds.includes(member.user.id)
       )
-      .map((user) => ({
-        name: getName(user) ?? "Unknown user",
-        picture: user.publicUserData?.imageUrl ?? "",
+      .map((member) => ({
+        name: getName(member) ?? "Unknown user",
+        picture: member.user.image ?? "",
         color: colors[Math.floor(Math.random() * colors.length)],
       }));
 
