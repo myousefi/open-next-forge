@@ -5,13 +5,28 @@ import { keys } from "../keys";
 
 const svixToken = keys().SVIX_TOKEN;
 
-export const send = async (eventType: string, payload: object) => {
+const getSession = async (requestHeaders?: Headers) => {
+  if (!requestHeaders) {
+    return null;
+  }
+
+  return auth.api.getSession({
+    headers: requestHeaders,
+  });
+};
+
+export const send = async (
+  eventType: string,
+  payload: object,
+  requestHeaders?: Headers,
+) => {
   if (!svixToken) {
     throw new Error("SVIX_TOKEN is not set");
   }
 
   const svix = new Svix(svixToken);
-  const { orgId } = await auth();
+  const session = await getSession(requestHeaders);
+  const orgId = session?.session?.activeOrganizationId;
 
   if (!orgId) {
     return;
@@ -30,13 +45,14 @@ export const send = async (eventType: string, payload: object) => {
   });
 };
 
-export const getAppPortal = async () => {
+export const getAppPortal = async (requestHeaders?: Headers) => {
   if (!svixToken) {
     throw new Error("SVIX_TOKEN is not set");
   }
 
   const svix = new Svix(svixToken);
-  const { orgId } = await auth();
+  const session = await getSession(requestHeaders);
+  const orgId = session?.session?.activeOrganizationId;
 
   if (!orgId) {
     return;

@@ -1,5 +1,7 @@
 import "server-only";
 
+import type { D1Database } from "@cloudflare/workers-types";
+
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PrismaD1 } from "@prisma/adapter-d1";
 import { PrismaClient } from "./generated/client";
@@ -17,7 +19,13 @@ export const getDatabase = () => {
   }
 
   const { env } = getCloudflareContext();
-  const adapter = new PrismaD1(env.DB);
+  const db = (env as { DB?: D1Database }).DB;
+
+  if (!db) {
+    throw new Error("Missing Cloudflare D1 binding: DB");
+  }
+
+  const adapter = new PrismaD1(db);
   prismaClient = new PrismaClient({ adapter });
 
   return prismaClient;

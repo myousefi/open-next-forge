@@ -12,7 +12,7 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "next-forge-db",
+			"database_name": "fanslens-db",
 			"database_id": "local"
 		}
 	]

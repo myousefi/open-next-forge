@@ -8,10 +8,10 @@
     "build": "prisma generate --no-hints --schema=./prisma/schema.prisma",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false",
-    "db:migrate:create": "wrangler d1 migrations create DB",
+    "db:migrate:create": "sh -c 'msg=\"$1\"; if [ \"$msg\" = \"--\" ]; then msg=\"$2\"; fi; if [ -z \"$msg\" ]; then echo \"Missing <message>\"; exit 1; fi; wrangler d1 migrations create DB \"$msg\"' --",
+    "db:migrate:new": "sh -c 'msg=\"$1\"; if [ \"$msg\" = \"--\" ]; then msg=\"$2\"; fi; if [ -z \"$msg\" ]; then echo \"Missing <message>\"; exit 1; fi; wrangler d1 migrations create DB \"$msg\"; latest=$(ls -1 migrations/*.sql | sort | tail -n 1); DATABASE_URL=\"file:./prisma/dev.db\" prisma migrate diff --from-empty --to-schema ./prisma/schema.prisma --script -o \"$latest\"' --",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
-    "db:generate": "prisma migrate diff --from-empty --to-schema ./prisma/schema.prisma --script"
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.14.6",
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
+    "@cloudflare/workers-types": "^4.20251118.0",
     "@types/node": "24.10.1",
     "prisma": "7.1.0",
     "typescript": "^5.9.3",
