@@ -1,5 +1,15 @@
 {
   "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Next.js: debug full stack (core)",
+      "configurations": [
+        "Next.js: debug full stack (app)",
+        "Next.js: debug full stack (api)",
+        "Next.js: debug full stack (web)"
+      ]
+    }
+  ],
   "configurations": [
     {
       "name": "Next.js: debug server-side",
@@ -44,18 +54,48 @@
       "url": "http://localhost:3005"
     },
     {
-      "name": "Next.js: debug full stack",
+      "name": "Next.js: debug full stack (web)",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/node_modules/.bin/next",
-      "runtimeArgs": ["--inspect"],
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "apps/web", "dev", "--inspect"],
       "skipFiles": ["<node_internals>/**"],
       "serverReadyAction": {
         "action": "debugWithEdge",
         "killOnServerStop": true,
         "pattern": "- Local:.+(https?://.+)",
         "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}"
+        "webRoot": "${workspaceFolder}/apps/web"
+      }
+    },
+    {
+      "name": "Next.js: debug full stack (app)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "apps/app", "dev", "--inspect"],
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "action": "debugWithEdge",
+        "killOnServerStop": true,
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}/apps/app"
+      }
+    },
+    {
+      "name": "Next.js: debug full stack (api)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "apps/api", "dev", "--inspect"],
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "action": "debugWithEdge",
+        "killOnServerStop": true,
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}/apps/api"
       }
     }
   ]
