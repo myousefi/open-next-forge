@@ -18,7 +18,7 @@ const getSession = async (requestHeaders?: Headers) => {
 export const send = async (
   eventType: string,
   payload: object,
-  requestHeaders?: Headers,
+  requestHeaders?: Headers
 ) => {
   if (!svixToken) {
     throw new Error("SVIX_TOKEN is not set");

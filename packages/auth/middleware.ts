@@ -8,11 +8,14 @@ export function authMiddleware(
   middlewareFn?: (
     _auth: { req: NextRequest; authorized: boolean },
     request: NextRequest,
-    event: NextFetchEvent,
+    event: NextFetchEvent
   ) => Promise<Response> | Response,
-  publicPaths: string[] = defaultPublicPaths,
+  publicPaths: string[] = defaultPublicPaths
 ) {
-  return async function middleware(request: NextRequest, event: NextFetchEvent) {
+  return async function middleware(
+    request: NextRequest,
+    event: NextFetchEvent
+  ) {
     const sessionCookie = getSessionCookie(request);
     const authorized = Boolean(sessionCookie);
     const isPublicPath = publicPaths.some((path) =>
@@ -20,13 +23,17 @@ export function authMiddleware(
     );
 
     if (middlewareFn) {
-      const response = await middlewareFn({ req: request, authorized }, request, event);
-      if (response && response.headers.get("Location")) {
+      const response = await middlewareFn(
+        { req: request, authorized },
+        request,
+        event
+      );
+      if (response?.headers.get("Location")) {
         return response;
       }
     }
 
-    if (!sessionCookie && !isPublicPath) {
+    if (!(sessionCookie || isPublicPath)) {
       return NextResponse.redirect(new URL("/sign-in", request.url));
     }
 

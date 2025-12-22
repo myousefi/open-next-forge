@@ -7,14 +7,7 @@ import { keys as observability } from "@repo/observability/keys";
 import { createEnv } from "@t3-oss/env-nextjs";
 
 export const env = createEnv({
-  extends: [
-    auth(),
-    analytics(),
-    core(),
-    database(),
-    email(),
-    observability(),
-  ],
+  extends: [auth(), analytics(), core(), database(), email(), observability()],
   server: {},
   client: {},
   runtimeEnv: {},

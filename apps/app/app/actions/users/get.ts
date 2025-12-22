@@ -67,9 +67,7 @@ export const getUsers = async (
     const members = organization?.members ?? [];
 
     const data: Liveblocks["UserMeta"]["info"][] = members
-      .filter(
-        (member) => member.user?.id && userIds.includes(member.user.id)
-      )
+      .filter((member) => member.user?.id && userIds.includes(member.user.id))
       .map((member) => ({
         name: getName(member) ?? "Unknown user",
         picture: member.user.image ?? "",

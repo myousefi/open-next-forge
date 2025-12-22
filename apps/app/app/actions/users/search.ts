@@ -1,8 +1,8 @@
 "use server";
 
 import { auth } from "@repo/auth/server";
-import { headers } from "next/headers";
 import Fuse from "fuse.js";
+import { headers } from "next/headers";
 
 type OrganizationMember = {
   user: {

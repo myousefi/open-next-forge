@@ -224,7 +224,7 @@ export const GlobalSidebar = ({
             <SidebarMenuItem>
               <div
                 className={cn(
-                  "flex h-[36px] items-center gap-2 rounded-md px-2 text-sm font-medium text-foreground",
+                  "flex h-[36px] items-center gap-2 rounded-md px-2 font-medium text-foreground text-sm",
                   sidebar.open ? "" : "-mx-1"
                 )}
               >
@@ -234,7 +234,7 @@ export const GlobalSidebar = ({
                     : (organizationId ?? "WS").slice(0, 2).toUpperCase()}
                 </span>
                 {sidebar.open && (
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-muted-foreground text-xs">
                     {organizationId ? organizationId : "Personal"}
                   </span>
                 )}
@@ -358,15 +358,18 @@ export const GlobalSidebar = ({
             <SidebarMenuItem className="flex items-center gap-2">
               <div className="flex min-w-0 flex-1 items-center gap-2">
                 <Avatar className="size-8">
-                  <AvatarImage alt={user?.name ?? "User"} src={user?.image ?? ""} />
+                  <AvatarImage
+                    alt={user?.name ?? "User"}
+                    src={user?.image ?? ""}
+                  />
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-medium">
+                  <div className="truncate font-medium text-sm">
                     {user?.name ?? user?.email ?? "Account"}
                   </div>
                   {user?.email && (
-                    <div className="truncate text-xs text-muted-foreground">
+                    <div className="truncate text-muted-foreground text-xs">
                       {user.email}
                     </div>
                   )}
