@@ -11,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "next-forge-db",
-      "database_id": "__YOUR_D1_DATABASE_ID__"
+      "database_name": "fanslens-db",
+      "database_id": "local"
     }
   ],
   "assets": {
