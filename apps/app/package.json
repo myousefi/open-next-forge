@@ -2,7 +2,10 @@
   "name": "app",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "pnpm run dev:cf",
+    "dev:cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3000",
+    "dev:next": "next dev -p 3000",
+    "cf:dev": "pnpm run dev:cf",
     "build": "next build",
     "start": "next start",
     "analyze": "ANALYZE=true npm run build",
