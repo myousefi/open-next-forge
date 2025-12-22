@@ -280,3 +280,16 @@ packages/database/generated
 
 # OpenNext
 .open-next
+
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# Clerk
+.clerk/
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
