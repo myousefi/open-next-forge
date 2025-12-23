@@ -5,7 +5,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "next-forge-api",
-  "main": "worker.ts",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2025-10-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "d1_databases": [
@@ -22,8 +22,5 @@
   "observability": {
     "enabled": true
   },
-  "upload_source_maps": true,
-  "triggers": {
-    "crons": ["0 1 * * *"]
-  }
+  "upload_source_maps": true
 }
