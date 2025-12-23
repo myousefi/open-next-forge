@@ -4,29 +4,25 @@
   "main": "./index.ts",
   "types": "./index.ts",
   "scripts": {
-    "analyze": "prisma generate --no-hints --schema=./prisma/schema.prisma",
-    "build": "prisma generate --no-hints --schema=./prisma/schema.prisma",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false",
-    "db:migrate:create": "sh -c 'msg=\"$1\"; if [ \"$msg\" = \"--\" ]; then msg=\"$2\"; fi; if [ -z \"$msg\" ]; then echo \"Missing <message>\"; exit 1; fi; wrangler d1 migrations create DB \"$msg\"' --",
-    "db:migrate:new": "sh -c 'msg=\"$1\"; if [ \"$msg\" = \"--\" ]; then msg=\"$2\"; fi; if [ -z \"$msg\" ]; then echo \"Missing <message>\"; exit 1; fi; wrangler d1 migrations create DB \"$msg\"; latest=$(ls -1 migrations/*.sql | sort | tail -n 1); DATABASE_URL=\"file:./prisma/dev.db\" prisma migrate diff --from-empty --to-schema ./prisma/schema.prisma --script -o \"$latest\"' --",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
+    "db:generate": "sh -c 'if [ -z \"$1\" ] || [ \"$1\" = \"--\" ]; then echo \"Usage: pnpm db:generate <migration-name>\"; exit 1; fi; drizzle-kit generate --name \"$1\"' --",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to ../../.wrangler/state",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:push:remote": "drizzle-kit push"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.14.6",
-    "@prisma/adapter-d1": "^7.1.0",
-    "@prisma/client": "7.1.0",
-    "@prisma/client-runtime-utils": "^7.1.0",
     "@t3-oss/env-nextjs": "^0.13.8",
+    "drizzle-orm": "^0.45.1",
     "server-only": "^0.0.1",
     "zod": "^4.1.13"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
     "@cloudflare/workers-types": "^4.20251118.0",
+    "@repo/typescript-config": "workspace:*",
     "@types/node": "24.10.1",
-    "prisma": "7.1.0",
+    "drizzle-kit": "^0.31.8",
     "typescript": "^5.9.3",
     "wrangler": "^4.55.0"
   }

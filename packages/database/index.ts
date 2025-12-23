@@ -1,21 +1,20 @@
 import "server-only";
 
 import type { D1Database } from "@cloudflare/workers-types";
-
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { PrismaD1 } from "@prisma/adapter-d1";
-import { PrismaClient } from "./generated/client";
+import { type DrizzleD1Database, drizzle } from "drizzle-orm/d1";
+import * as schema from "./schema";
 
-// Cache the Prisma client instance
-let prismaClient: PrismaClient | null = null;
+// Cache the Drizzle client instance
+let drizzleClient: DrizzleD1Database<typeof schema> | null = null;
 
 /**
  * Get the database client.
- * Uses Cloudflare D1 via the PrismaD1 adapter.
+ * Uses Cloudflare D1 via Drizzle ORM.
  */
 export const getDatabase = () => {
-  if (prismaClient) {
-    return prismaClient;
+  if (drizzleClient) {
+    return drizzleClient;
   }
 
   const { env } = getCloudflareContext();
@@ -25,21 +24,19 @@ export const getDatabase = () => {
     throw new Error("Missing Cloudflare D1 binding: DB");
   }
 
-  const adapter = new PrismaD1(db);
-  prismaClient = new PrismaClient({ adapter });
+  drizzleClient = drizzle(db, { schema });
 
-  return prismaClient;
+  return drizzleClient;
 };
 
 /**
  * Database client instance.
  * Uses a Proxy for backward compatibility with existing code that imports `database`.
  */
-export const database = new Proxy({} as PrismaClient, {
+export const database = new Proxy({} as DrizzleD1Database<typeof schema>, {
   get(_, prop) {
-    return getDatabase()[prop as keyof PrismaClient];
+    return getDatabase()[prop as keyof DrizzleD1Database<typeof schema>];
   },
 });
 
-// biome-ignore lint/performance/noBarrelFile: re-exporting
-export * from "./generated/client";
+export * from "./schema";

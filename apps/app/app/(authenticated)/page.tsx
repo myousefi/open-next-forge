@@ -1,5 +1,4 @@
 import { auth } from "@repo/auth/server";
-import { database } from "@repo/database";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { headers } from "next/headers";
@@ -24,7 +23,6 @@ export const metadata: Metadata = {
 };
 
 const App = async () => {
-  const pages = await database.page.findMany();
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -36,7 +34,7 @@ const App = async () => {
 
   return (
     <>
-      <Header page="Data Fetching" pages={["Building Your Application"]}>
+      <Header page="Dashboard" pages={["Home"]}>
         {env.LIVEBLOCKS_SECRET && (
           <CollaborationProvider orgId={orgId}>
             <AvatarStack />
@@ -46,13 +44,11 @@ const App = async () => {
       </Header>
       <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
         <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-          {pages.map((page) => (
-            <div className="aspect-video rounded-xl bg-muted/50" key={page.id}>
-              {page.name}
-            </div>
-          ))}
+          <div className="aspect-video rounded-xl bg-muted/50 flex items-center justify-center">
+            <p className="text-muted-foreground">Welcome to your dashboard</p>
+          </div>
         </div>
-        <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+        <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
       </div>
     </>
   );
