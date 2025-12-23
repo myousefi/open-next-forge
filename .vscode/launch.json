@@ -2,101 +2,59 @@
   "version": "0.2.0",
   "compounds": [
     {
-      "name": "Next.js: debug full stack (core)",
+      "name": "Cloudflare: Attach Full Stack (App + API + Web)",
       "configurations": [
-        "Next.js: debug full stack (app)",
-        "Next.js: debug full stack (api)",
-        "Next.js: debug full stack (web)"
+        "Cloudflare: Attach App (Wrangler inspector)",
+        "Cloudflare: Attach API (Wrangler inspector)",
+        "Cloudflare: Attach Web (Wrangler inspector)"
       ]
     }
   ],
   "configurations": [
     {
-      "name": "Next.js: debug server-side",
-      "type": "node-terminal",
-      "request": "launch",
-      "command": "pnpm dev"
+      "name": "Cloudflare: Attach App (Wrangler inspector)",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+      "sourceMaps": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     },
     {
-      "name": "Next.js: debug client-side (app)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3000"
+      "name": "Cloudflare: Attach API (Wrangler inspector)",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9230,
+      "restart": true,
+      "sourceMaps": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     },
     {
-      "name": "Next.js: debug client-side (web)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3001"
-    },
-    {
-      "name": "Next.js: debug client-side (api)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3002"
-    },
-    {
-      "name": "Next.js: debug client-side (email)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3003"
-    },
-    {
-      "name": "Next.js: debug client-side (app)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3004"
-    },
-    {
-      "name": "Next.js: debug client-side (studio)",
-      "type": "chrome",
-      "request": "launch",
-      "url": "http://localhost:3005"
-    },
-    {
-      "name": "Next.js: debug full stack (web)",
-      "type": "node",
-      "request": "launch",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["-C", "apps/web", "dev", "--inspect"],
-      "skipFiles": ["<node_internals>/**"],
-      "serverReadyAction": {
-        "action": "debugWithEdge",
-        "killOnServerStop": true,
-        "pattern": "- Local:.+(https?://.+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}/apps/web"
-      }
-    },
-    {
-      "name": "Next.js: debug full stack (app)",
-      "type": "node",
-      "request": "launch",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["-C", "apps/app", "dev", "--inspect"],
-      "skipFiles": ["<node_internals>/**"],
-      "serverReadyAction": {
-        "action": "debugWithEdge",
-        "killOnServerStop": true,
-        "pattern": "- Local:.+(https?://.+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}/apps/app"
-      }
-    },
-    {
-      "name": "Next.js: debug full stack (api)",
-      "type": "node",
-      "request": "launch",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["-C", "apps/api", "dev", "--inspect"],
-      "skipFiles": ["<node_internals>/**"],
-      "serverReadyAction": {
-        "action": "debugWithEdge",
-        "killOnServerStop": true,
-        "pattern": "- Local:.+(https?://.+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}/apps/api"
-      }
+      "name": "Cloudflare: Attach Web (Wrangler inspector)",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9231,
+      "restart": true,
+      "sourceMaps": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
     }
   ]
 }

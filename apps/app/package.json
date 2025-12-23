@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "pnpm run dev:cf",
-    "dev:cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3000",
+    "dev:cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3000 --persist-to ../../.wrangler/state",
+    "dev:cf:debug": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3000 --persist-to ../../.wrangler/state --inspector-port 9229 --log-level debug",
     "dev:next": "next dev -p 3000",
     "cf:dev": "pnpm run dev:cf",
     "build": "next build",
@@ -32,6 +33,7 @@
     "@repo/webhooks": "workspace:*",
     "@sentry/nextjs": "^10.29.0",
     "@t3-oss/env-nextjs": "^0.13.8",
+    "drizzle-orm": "^0.45.1",
     "fuse.js": "^7.1.0",
     "import-in-the-middle": "^2.0.0",
     "lucide-react": "^0.556.0",

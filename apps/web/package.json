@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "pnpm run dev:cf",
-    "dev:cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3001",
+    "dev:cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3001 --persist-to ../../.wrangler/state",
+    "dev:cf:debug": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3001 --persist-to ../../.wrangler/state --inspector-port 9231 --log-level debug",
     "dev:next": "next dev -p 3001",
     "cf:dev": "pnpm run dev:cf",
     "build": "next build",

@@ -24,6 +24,14 @@
       "cache": false,
       "persistent": true
     },
+    "dev:cf": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:cf:debug": {
+      "cache": false,
+      "persistent": true
+    },
     "translate": {
       "dependsOn": ["^translate"],
       "cache": false

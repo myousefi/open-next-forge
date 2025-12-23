@@ -10,7 +10,8 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
-    "cf:dev": "turbo dev --filter=app --filter=web --filter=api",
+    "cf:dev": "turbo run dev:cf:debug --filter=app --filter=web --filter=api --parallel",
+    "cf:dev:plain": "turbo dev --filter=app --filter=web --filter=api",
     "check": "npx ultracite@latest check",
     "fix": "npx ultracite@latest fix",
     "test": "turbo test",
@@ -19,7 +20,9 @@
     "boundaries": "turbo boundaries",
     "bump-deps": "npx npm-check-updates --deep -u -x recharts && pnpm install",
     "bump-ui": "npx shadcn@latest add --all --overwrite -c packages/design-system",
-    "migrate": "cd packages/database && dotenv -c -- prisma format && dotenv -c -- prisma generate && dotenv -c -- prisma db push",
+    "db:generate": "pnpm --filter @repo/database exec drizzle-kit generate",
+    "db:migrate": "pnpm --filter @repo/database exec drizzle-kit migrate",
+    "db:push": "pnpm --filter @repo/database exec drizzle-kit push",
     "clean": "git clean -xdf node_modules"
   },
   "devDependencies": {

@@ -4,7 +4,9 @@
   "scripts": {
     "dev": "pnpm run dev:cf",
     "dev:cf": "npm run cf",
-    "cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3002",
+    "dev:cf:debug": "npm run cf:debug",
+    "cf": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3002 --persist-to ../../.wrangler/state",
+    "cf:debug": "opennextjs-cloudflare build && dotenv -c -- wrangler dev --config wrangler.jsonc --port 3002 --persist-to ../../.wrangler/state --inspector-port 9230 --log-level debug",
     "next": "next dev -p 3002",
     "dev:next": "npm run next",
     "cf:dev": "pnpm run dev:cf",
@@ -28,6 +30,7 @@
     "@repo/observability": "workspace:*",
     "@sentry/nextjs": "^10.29.0",
     "@t3-oss/env-nextjs": "^0.13.8",
+    "drizzle-orm": "^0.45.1",
     "import-in-the-middle": "^2.0.0",
     "next": "16.0.10",
     "react": "19.2.1",
